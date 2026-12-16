@@ -1,0 +1,27 @@
+name: Labproef
+description: Leg de opdrachtgrens en het vereiste functionele bewijs voor een proef vast.
+body:
+  - type: markdown
+    attributes:
+      value: Deel alleen informatie en bijlagen die in deze repository zichtbaar mogen zijn.
+  - type: textarea
+    id: question
+    attributes:
+      label: Te toetsen resultaat
+      description: Verwijs zo nodig naar het werkpakket en benoem gedrag, doelversie en succescriteria.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Uitvoeringsgrens en herstel
+      description: Leg benodigde voorafgaande toestemming, toegestane acties, stopcondities en eventuele herstelroute vast.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Bewijs en gewenste eindtoestand
+      description: Leg de meetpunten, het minimale bewijs, de wijze van vastleggen en de vereiste eindtoestand vast.
+    validations:
+      required: true

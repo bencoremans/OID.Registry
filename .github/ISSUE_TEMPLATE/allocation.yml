@@ -1,0 +1,25 @@
+name: OID allocation request
+description: Request a new arc beneath the registered enterprise root.
+title: "Allocation request for "
+body:
+  - type: textarea
+    id: purpose
+    attributes:
+      label: Purpose and public description
+      description: Explain the intended use and provide public-safe wording for the registry.
+    validations:
+      required: true
+  - type: input
+    id: parent
+    attributes:
+      label: Intended parent arc
+      description: Use an existing registry identifier or describe the proposed location.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Acceptance criteria and evidence
+      description: State the scope, dependencies, and what demonstrates the request is complete.
+    validations:
+      required: true
