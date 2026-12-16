@@ -1,0 +1,41 @@
+name: Validate registry
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out proposed merge
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: candidate
+          persist-credentials: false
+      - name: Check out trusted base
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+      - name: Validate registry against the pull request base
+        shell: pwsh
+        run: |
+          $baseRegistry = './base/registry/oids.json'
+          $candidateRegistry = './candidate/registry/oids.json'
+          $baseValidator = './base/scripts/Test-OidRegistry.ps1'
+          if (Test-Path -LiteralPath $baseRegistry) {
+              & $baseValidator -RegistryPath $candidateRegistry -BaseRegistryPath $baseRegistry
+              ./candidate/scripts/Test-OidRegistry.ps1 -RegistryPath $candidateRegistry -BaseRegistryPath $baseRegistry
+          } else {
+              if (Test-Path -LiteralPath $baseValidator) {
+                  throw 'The target branch has a validator but no registry.'
+              }
+              ./candidate/scripts/Test-OidRegistry.ps1 -RegistryPath $candidateRegistry
+          }
+      - name: Run fixtures
+        shell: pwsh
+        run: ./candidate/tests/Test-OidRegistry.Tests.ps1

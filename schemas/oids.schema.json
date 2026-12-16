@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OID Registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "root", "entries"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "root": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "pen"],
+      "properties": {
+        "status": { "enum": ["pending", "active"] },
+        "pen": { "type": ["string", "null"] }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "oid", "status", "description"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?![\\s\\S])" },
+          "oid": { "type": "string", "pattern": "^(?:0|[1-9][0-9]*)(?:[.](?:0|[1-9][0-9]*))+(?![\\s\\S])" },
+          "status": { "enum": ["active", "deprecated"] },
+          "description": { "type": "string", "pattern": "\\S" }
+        }
+      }
+    }
+  },
+  "if": { "properties": { "root": { "properties": { "status": { "const": "pending" } } } } },
+  "then": {
+    "properties": {
+      "root": { "properties": { "pen": { "type": "null" } } },
+      "entries": { "maxItems": 0 }
+    }
+  },
+  "else": {
+    "properties": {
+      "root": { "properties": { "pen": { "type": "string", "pattern": "^[1-9][0-9]*(?![\\s\\S])" } } }
+    }
+  }
+}

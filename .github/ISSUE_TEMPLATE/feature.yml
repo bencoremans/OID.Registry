@@ -1,0 +1,25 @@
+name: Functievoorstel
+description: Beschrijf gewenste productfunctionaliteit en toetsbare acceptatiecriteria.
+body:
+  - type: markdown
+    attributes:
+      value: Deel alleen informatie en bijlagen die in deze repository zichtbaar mogen zijn.
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Gewenst resultaat
+      description: Wie heeft dit nodig en welk probleem lost het op?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Beschrijf de grens van het werk en verwijs zo nodig naar bestaande issues.
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptatiecriteria
+      description: Geef per controle aan wat aantoonbaar moet werken en welk bewijs volstaat.
+    validations:
+      required: true
