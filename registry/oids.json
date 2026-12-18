@@ -4,5 +4,24 @@
     "status": "active",
     "pen": "68148"
   },
-  "entries": []
+  "entries": [
+    {
+      "id": "certificate-policies",
+      "oid": "1.3.6.1.4.1.68148.1",
+      "status": "active",
+      "description": "Arc for X.509 certificate policy identifiers."
+    },
+    {
+      "id": "infrastructure-tls-server",
+      "oid": "1.3.6.1.4.1.68148.1.1",
+      "status": "active",
+      "description": "Certificate policy identifier for authenticating infrastructure servers with TLS."
+    },
+    {
+      "id": "infrastructure-tls-client",
+      "oid": "1.3.6.1.4.1.68148.1.2",
+      "status": "active",
+      "description": "Certificate policy identifier for authenticating infrastructure clients with TLS."
+    }
+  ]
 }
