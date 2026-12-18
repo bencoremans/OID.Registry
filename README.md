@@ -1,8 +1,8 @@
 # OID Registry
 
-This repository records object identifier (OID) allocations under a single IANA Private Enterprise Number (PEN). The registry is pending and contains no assigned numbers.
+This registry tracks object identifier (OID) allocations under IANA Private Enterprise Number (PEN) **68148**. The active enterprise root is `1.3.6.1.4.1.68148`.
 
-- [Machine-readable registry](registry/oids.json)
+- [Official record of the root and all allocations](registry/oids.json)
 - [Tree structure](docs/oid-tree.md)
 - [Allocation policy](docs/allocation-policy.md)
 
